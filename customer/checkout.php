@@ -31,8 +31,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $error = "All fields are required.";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = "Invalid email format.";
-    } elseif (!preg_match('/^[0-9]{10}$/', $phone)) {
-        $error = "Invalid phone number. It should be 10 digits.";
+    } elseif (!preg_match('/^\+?[0-9]{10,15}$/', preg_replace('/[\s().-]/', '', $phone))) {
+        // Allow spaces, dashes and brackets, an optional +, and 10-15 digits
+        // (11-digit local numbers like 01712345678 and +880... both pass)
+        $error = "Invalid phone number. Use 10 to 15 digits, for example 01712345678 or +8801712345678.";
     }
 
     // If there's an error, return to the checkout page with an error message
@@ -176,7 +178,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             </div>
                             <div class="form-group">
                                 <label for="phone">Phone Number *</label>
-                                <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+                                <input type="tel" id="phone" name="phone" required placeholder="e.g. 01712345678">
                             </div>
                         </div>
 
