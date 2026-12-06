@@ -138,15 +138,15 @@ The application uses a well-structured MySQL database with the following main ta
 
 ## License
 
-This project is proprietary software. All rights reserved.
+MIT, see [LICENSE](LICENSE).
 
 ## Contributing
 
-This is a private project. For any issues or suggestions, please contact the development team.
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and the checks to run.
 
 ## Support
 
-For technical support or questions, please contact the development team.
+Open an [issue](https://github.com/jahin-7/thriftx-ecommerce-shop/issues) for bugs or questions.
 
 ---
 
