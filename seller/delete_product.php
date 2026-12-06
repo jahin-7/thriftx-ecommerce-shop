@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 include('../config/db.php');
 require_once('../includes/activity_log.php');
 if (session_status() == PHP_SESSION_NONE) {
@@ -91,6 +92,7 @@ if (isset($_GET['id'])) {
                     </div>
 
                     <form method="POST" class="checkout-form">
+<?= csrf_field() ?>
                         <div class="form-actions">
                             <button type="submit" class="delete-confirm-btn">Yes, Delete Product</button>
                             <a href="seller_products.php" class="cancel-btn">Cancel</a>

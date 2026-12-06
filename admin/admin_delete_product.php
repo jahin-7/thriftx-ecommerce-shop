@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -166,6 +167,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['confirm_delete'])) {
                     Cancel
                 </a>
                 <form method="POST" style="display: inline;">
+<?= csrf_field() ?>
                     <input type="hidden" name="confirm_delete" value="1">
                     <button type="submit" class="delete-confirm-btn" onclick="return confirm('Are you absolutely sure you want to delete this product? This action cannot be undone!')">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

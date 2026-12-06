@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -126,6 +127,7 @@ $sellers_result = $conn->query($sellers_query);
             <?php endif; ?>
             
             <form action="admin_add_product.php" method="POST" enctype="multipart/form-data" class="checkout-form">
+<?= csrf_field() ?>
                 <div class="form-row">
                     <div class="form-group">
                         <label for="name">Product Name:</label>

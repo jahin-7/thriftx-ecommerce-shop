@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 require_once('../includes/auth.php');
 require_once('../includes/cart_functions.php');
 requireLogin();
@@ -137,6 +138,7 @@ $reviews_result = $review_stmt->get_result();
                 <!-- Add to Cart Form -->
                 <?php if ($is_available): ?>
                     <form action="product_page.php?id=<?= $product['id']; ?>" method="POST" class="add-to-cart-form">
+<?= csrf_field() ?>
                         <div class="quantity-selector">
                             <label for="quantity">Quantity:</label>
                             <input type="number" id="quantity" name="quantity" value="1" min="1" max="99" class="quantity-input">

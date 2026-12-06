@@ -2,7 +2,9 @@
 // Authentication helper functions
 
 function requireLogin() {
-    session_start();
+    if (session_status() == PHP_SESSION_NONE) {
+        session_start();
+    }
     
     if (!isset($_SESSION['user_id'])) {
         header('Location: ../index.php');
@@ -11,7 +13,9 @@ function requireLogin() {
 }
 
 function requireRole($required_role) {
-    session_start();
+    if (session_status() == PHP_SESSION_NONE) {
+        session_start();
+    }
     
     if (!isset($_SESSION['user_id'])) {
         header('Location: ../index.php');
@@ -62,14 +66,18 @@ function getCurrentUser() {
 }
 
 function logout() {
-    session_start();
+    if (session_status() == PHP_SESSION_NONE) {
+        session_start();
+    }
     session_destroy();
     header('Location: ../index.php');
     exit();
 }
 
 function getFullName() {
-    session_start();
+    if (session_status() == PHP_SESSION_NONE) {
+        session_start();
+    }
     
     if (isset($_SESSION['first_name']) && isset($_SESSION['last_name'])) {
         return $_SESSION['first_name'] . ' ' . $_SESSION['last_name'];

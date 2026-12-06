@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -132,6 +133,7 @@ $stats['pending_orders'] = $conn->query("SELECT COUNT(*) as count FROM orders WH
             <?php endif; ?>
 
             <form method="POST" action="admin_settings.php" class="settings-form">
+<?= csrf_field() ?>
             <div class="settings-grid">
                 <!-- General Settings -->
                 <div class="settings-card">

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 require_once('../includes/auth.php');
 require_once('../includes/cart_functions.php');
 requireLogin();
@@ -155,6 +156,7 @@ foreach ($cart_items as $cart_item) {
                                 <?php if ($item_available): ?>
                                     <div class="quantity-controls">
                                         <form method="POST" style="display: inline;">
+<?= csrf_field() ?>
                                             <input type="hidden" name="action" value="update_quantity">
                                             <input type="hidden" name="product_id" value="<?= $item['product_id']; ?>">
                                             <input type="hidden" name="quantity" value="<?= max(1, $item['quantity'] - 1); ?>">
@@ -162,6 +164,7 @@ foreach ($cart_items as $cart_item) {
                                         </form>
                                         <span class="quantity-display"><?= $item['quantity']; ?></span>
                                         <form method="POST" style="display: inline;">
+<?= csrf_field() ?>
                                             <input type="hidden" name="action" value="update_quantity">
                                             <input type="hidden" name="product_id" value="<?= $item['product_id']; ?>">
                                             <input type="hidden" name="quantity" value="<?= $item['quantity'] + 1; ?>">
@@ -176,6 +179,7 @@ foreach ($cart_items as $cart_item) {
                                     <div class="item-total">&mdash;</div>
                                 <?php endif; ?>
                                 <form method="POST" style="display: inline;">
+<?= csrf_field() ?>
                                     <input type="hidden" name="action" value="remove_from_cart">
                                     <input type="hidden" name="product_id" value="<?= $item['product_id']; ?>">
                                     <button type="submit" class="remove-btn" onclick="return confirm('Are you sure you want to remove this item?')">

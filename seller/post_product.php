@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 include('../config/db.php'); // Include the database connection file
 require_once('../includes/activity_log.php');
 
@@ -157,6 +158,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['submit'])) {
                 </div>
                 
                 <form action="post_product.php" method="POST" enctype="multipart/form-data" class="product-form">
+<?= csrf_field() ?>
                     <div class="form-row">
                         <div class="form-group">
                             <label for="name">Product Name *</label>

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -168,6 +169,7 @@ $order_stats = $order_stmt->get_result()->fetch_assoc();
                     </div>
                     
                     <form method="POST" class="settings-form">
+<?= csrf_field() ?>
                         <input type="hidden" name="update_profile" value="1">
                         
                         <div class="form-row">
@@ -225,6 +227,7 @@ $order_stats = $order_stmt->get_result()->fetch_assoc();
                     </div>
                     
                     <form method="POST" class="settings-form">
+<?= csrf_field() ?>
                         <input type="hidden" name="change_password" value="1">
                         
                         <div class="form-group">

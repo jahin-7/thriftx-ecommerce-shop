@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 require_once('../includes/auth.php');
 requireLogin();
 
@@ -59,6 +60,7 @@ $products_result = $conn->query($query);
                         <div class="product-buttons">
                             <a href="product_page.php?id=<?php echo $product['id']; ?>" class="view-product-btn">View Details</a>
                             <form action="cart.php" method="POST" style="display: contents;">
+<?= csrf_field() ?>
                                 <input type="hidden" name="action" value="add_to_cart">
                                 <input type="hidden" name="product_id" value="<?= $product['id']; ?>">
                                 <input type="hidden" name="name" value="<?= htmlspecialchars($product['name']); ?>">

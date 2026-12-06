@@ -39,6 +39,7 @@ Check both light and dark theme if you touched UI.
 - Any query that includes user input must use prepared statements. No string-built SQL.
 - Escape output with `htmlspecialchars` when echoing user content.
 - Check the logged-in role on every admin/seller page, not just in the menu.
+- Every page starts with `require_once` of `includes/csrf.php`, and every POST form needs `<?= csrf_field() ?>` inside it. Without the token the request is rejected with 403.
 - Schema changes go in `database_setup.sql` and need a note in the PR about how to update an existing database.
 
 ## Pull requests
