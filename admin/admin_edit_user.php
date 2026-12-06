@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -167,6 +168,7 @@ $stats = $stats_stmt->get_result()->fetch_assoc();
                     </div>
                     <div class="card-content">
                         <form method="POST" class="user-form">
+<?= csrf_field() ?>
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="first_name">First Name *</label>
@@ -222,6 +224,7 @@ $stats = $stats_stmt->get_result()->fetch_assoc();
                     </div>
                     <div class="card-content">
                         <form method="POST" class="password-form">
+<?= csrf_field() ?>
                             <div class="form-group">
                                 <label for="new_password">New Password *</label>
                                 <input type="password" id="new_password" name="new_password" required minlength="6">

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -127,6 +128,7 @@ $result = $stmt->get_result();
                                 
                                 <div class="status-update">
                                     <form action="update_order.php" method="POST" class="status-form">
+<?= csrf_field() ?>
                                         <input type="hidden" name="order_id" value="<?= $order['id'] ?>">
                                         <select name="status" onchange="this.form.submit()" class="status-select">
                                             <option value="pending" <?= $order['status'] == 'pending' ? 'selected' : '' ?>>Pending</option>

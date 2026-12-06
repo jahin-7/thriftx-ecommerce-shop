@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -164,6 +165,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['update_product'])) {
                 </div>
                 
                 <form action="admin_edit_product.php?id=<?= $product_id ?>" method="POST" enctype="multipart/form-data" class="product-form">
+<?= csrf_field() ?>
                     <input type="hidden" name="update_product" value="1">
                     
                     <div class="form-row">

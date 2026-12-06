@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 require_once('../includes/auth.php');
 require_once('../includes/cart_functions.php');
 requireLogin();
@@ -167,6 +168,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <?php endif; ?>
 
                     <form action="checkout.php" method="POST" class="checkout-form">
+<?= csrf_field() ?>
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="name">Full Name *</label>

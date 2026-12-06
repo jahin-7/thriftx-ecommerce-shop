@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/includes/csrf.php';
 
 // Redirect if already logged in
 if (isset($_SESSION['user_id'])) {
@@ -76,6 +76,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['signup'])) {
         $error_message = 'Password must be at least 6 characters long.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error_message = 'Please enter a valid email address.';
+    } elseif (!in_array($role, ['customer', 'seller'], true)) {
+        // Only customer and seller can self-register; admins are created by an admin
+        $error_message = 'Please choose a valid account type.';
     } else {
         // Check if email already exists
         $stmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
@@ -307,6 +310,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['signup'])) {
         <!-- Login Form -->
         <div id="login-form" class="form-section active">
             <form method="POST">
+<?= csrf_field() ?>
                 <div class="form-group">
                     <label for="email">Email</label>
                     <input type="email" id="email" name="email" placeholder="Enter your email" required>
@@ -324,6 +328,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['signup'])) {
         <!-- Signup Form -->
         <div id="signup-form" class="form-section">
             <form method="POST">
+<?= csrf_field() ?>
                 <div class="form-group">
                     <label for="first_name">First Name</label>
                     <input type="text" id="first_name" name="first_name" placeholder="Enter your first name" required>

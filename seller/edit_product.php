@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -90,6 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 </div>
                 <div class="card-content">
                     <form action="edit_product.php?id=<?= $product['id']; ?>" method="POST" class="product-form">
+<?= csrf_field() ?>
                         <div class="form-group">
                             <label for="name">Product Name *</label>
                             <input type="text" id="name" name="name" value="<?= htmlspecialchars($product['name']); ?>" required>

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -148,6 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['change_password'])) {
                     </div>
                     <div class="card-content">
                         <form method="POST" class="profile-form">
+<?= csrf_field() ?>
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="first_name">First Name *</label>
@@ -194,6 +196,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['change_password'])) {
                     </div>
                     <div class="card-content">
                         <form method="POST" class="password-form">
+<?= csrf_field() ?>
                             <div class="form-group">
                                 <label for="current_password">Current Password *</label>
                                 <input type="password" id="current_password" name="current_password" required>

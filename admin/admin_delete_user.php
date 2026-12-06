@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -261,6 +262,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['confirm_delete'])) {
                             </div>
                         <?php else: ?>
                             <form method="POST" class="delete-form">
+<?= csrf_field() ?>
                                 <div class="form-group">
                                     <label for="confirm_email">Type user's email to confirm:</label>
                                     <input type="text" id="confirm_email" name="confirm_email" placeholder="Enter: <?= htmlspecialchars($user['email']) ?>" required>

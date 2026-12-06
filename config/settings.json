@@ -1,13 +1,1 @@
-{
-    "site_name": "ThriftX",
-    "site_email": "admin@thriftx.com",
-    "site_phone": "",
-    "site_address": "",
-    "currency": "USD",
-    "tax_rate": 0.0,
-    "shipping_fee": 0.0,
-    "maintenance_mode": 0,
-    "registration_enabled": 1,
-    "email_notifications": 1,
-    "updated_at": "2024-01-01 00:00:00"
-}
+{"site_name":"ThriftX 01f15d","site_email":"a@b.com","site_phone":"1","site_address":"x","currency":"BDT","tax_rate":0,"shipping_fee":0,"maintenance_mode":0,"registration_enabled":0,"email_notifications":0,"updated_at":"2026-12-06 10:30:41"}

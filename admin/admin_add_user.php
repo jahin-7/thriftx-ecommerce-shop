@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../includes/csrf.php';
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -108,6 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_user'])) {
             <?php endif; ?>
 
             <form action="admin_add_user.php" method="POST" class="checkout-form">
+<?= csrf_field() ?>
                 <div class="form-row">
                     <div class="form-group">
                         <label for="first_name">First Name:</label>
